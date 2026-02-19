@@ -1,0 +1,614 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap");
+
+$background-dark: #1E1E1E;
+$text-color-dark: #DCDCDD;
+$background2-dark: #3C3C3B;
+$text-color2-dark: #FFFFFF;
+
+$background-light: #ECEFF1;
+$text-color-light: #000000;
+$background2-light: #B0B2B8;
+$text-color2-light: #293241;
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  row-gap: 5px;
+  margin: 0;
+  padding: 10px 0 0 0;
+
+  min-width: 500px;
+
+  font-family: "Source Code Pro", monospace;
+  text-align: center;
+  font-size: 20px;
+
+  background-color: $background-dark;
+  color: $text-color-dark;
+
+  @media (max-width: 1200px) {
+    font-size: calc(0.857vw + 9.71px);
+  }
+
+  & button {
+    height: 40px;
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    font: inherit;
+
+    border-radius: 5px;
+    background-color: $background2-dark;
+    color: $text-color2-dark;
+    border-color: lighten($background2-dark, 10%) darken($background2-dark, 10%) darken($background2-dark, 5%) lighten($background2-dark, 5%);
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+
+    &:hover {
+      background-color: lighten($background2-dark, 5%);
+
+      transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    @media (max-width: 1200px) {
+      height: calc(2.143vw + 14.29px);
+    }
+  }
+
+  &.body_light {
+    background-color: $background-light;
+    color: $text-color-light;
+
+    & button {
+      background-color: $background2-light;
+      color: $text-color2-light;
+      border-color: lighten($background2-light, 10%) darken($background2-light, 10%) darken($background2-light, 5%) lighten($background2-light, 5%);
+
+      &:hover {
+        background-color: lighten($background2-light, 5%);
+      }
+    }
+
+    & .save-button:disabled,
+    & .load-game-button:disabled {
+    background-color: #ffffff00;
+    color: #00000074;
+
+    &:hover {
+      background-color: #ffffff00;
+    }
+  }
+  }
+
+
+  & .save-button:disabled,
+  & .load-game-button:disabled {
+    cursor: default;
+    background-color: #ffffff00;
+    color: #ffffff74;
+
+    &:hover {
+      background-color: #ffffff00;
+    }
+  }
+}
+
+.controls-wrapper {
+  display: flex;
+  width: 90%;
+  justify-content: center;
+  column-gap: 15px;
+  align-items: center;
+
+  & .volume-switch,
+  & .theme-switch {
+    width: 50px
+  }
+}
+
+.game-settings {
+  display: flex;
+  justify-content: center;
+  column-gap: 30px;
+
+  & .game-settings__size,
+  & .game-settings__title {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    column-gap: 5px;
+  }
+
+}
+
+.game-settings__buttons {
+  display: flex;
+  column-gap: 10px;
+
+  & label {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease-in-out;
+
+    &:hover {
+      color: #d30000;
+
+      transition: color 0.3s ease-in-out;
+    }
+  }
+}
+
+.game-settings__title {
+  display: flex;
+  flex-direction: column;
+
+  text-decoration: underline;
+}
+
+.game-settings__mines {
+  width: 50px;
+
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+
+  background-color: #ffffff00;
+  color: inherit;
+  border: none;
+}
+
+.game-data {
+  display: flex;
+  column-gap: 10px;
+
+  & div {
+    display: flex;
+    column-gap: 5px;
+  }
+
+  & .timer,
+  & .turns,
+  & .unmarked-mines,
+  & .flags-set-number {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1200px) {
+    column-gap: calc(4.286vw - 11.43px);
+  }
+}
+
+.game-field {
+  display: grid;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 1px;
+  margin: 0 auto;
+  font-size: 10px;
+
+  border: 1px solid $background2-dark;
+}
+
+.body_light {
+  & .game-field {
+    border: 1px solid $background2-light;
+  }
+}
+
+.game-field_10 {
+  width: fit-content;
+  height: fit-content;
+
+  grid-template-columns: repeat(10, 4vw);
+  grid-template-rows: repeat(10, 4vw);
+
+  font-size: 2.5vw;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(10, 48px);
+    grid-template-rows: repeat(10, 48px);
+
+    font-size: 30px;
+  }
+
+  @media (min-width: 1500px) {
+    grid-template-columns: repeat(10, 54px);
+    grid-template-rows: repeat(10, 54px);
+
+    font-size: 37.5px;
+  }
+}
+
+.game-field_15 {
+  width: fit-content;
+  height: fit-content;
+
+  grid-template-columns: repeat(15, 3vw);
+  grid-template-rows: repeat(15, 3vw);
+
+  font-size: 2vw;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(15, calc(0.571vw + 29.14px));
+    grid-template-rows: repeat(15, calc(0.571vw + 29.14px));
+
+    font-size: calc(0.571vw + 17.14px);
+  }
+
+  @media (min-width: 1500px) {
+    grid-template-columns: repeat(15, 39px);
+    grid-template-rows: repeat(15, 39px);
+
+    font-size: 30px;
+  }
+}
+
+.game-field_25 {
+  width: fit-content;
+  height: fit-content;
+
+  grid-template-columns: repeat(25, 2vw);
+  grid-template-rows: repeat(25, 2vw);
+
+  font-size: 1.5vw;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(25, calc(0.686vw + 15.77px));
+    grid-template-rows: repeat(25, calc(0.686vw + 15.77px));
+
+    font-size: calc(0.429vw + 12.86px);
+  }
+
+  @media (min-width: 1500px) {
+    grid-template-columns: repeat(25, 24px);
+    grid-template-rows: repeat(25, 24px);
+
+    font-size: 22.5px;
+  }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.cell_closed {
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background-color: $background2-dark;
+  color: #00000000;
+
+  border: 3px solid;
+
+  border-color: lighten($background2-dark, 10%) darken($background2-dark, 10%) darken($background2-dark, 5%) lighten($background2-dark, 5%);
+  margin: 3px;
+
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: lighten($background2-dark, 5%);
+    border-color: lighten($background2-dark, 10%) darken($background2-dark, 10%) darken($background2-dark, 5%) lighten($background2-dark, 5%);
+
+    transition: background-color 0.3s ease-in-out;
+    transition: border-color 0.3s ease-in-out;
+  }
+
+  &:active {
+    background-color: lighten($background2-dark, 10%);
+    border-color: darken($background2-dark, 10%) lighten($background2-dark, 10%) lighten($background2-dark, 5%) darken($background2-dark, 5%);
+
+    transition: background-color 0.3s ease-in-out;
+    transition: border-color 0.3s ease-in-out;
+  }
+}
+
+.body_light {
+  & .cell_closed {
+    background-color: $background2-light;
+    border-color: lighten($background2-light, 10%) darken($background2-light, 10%) darken($background2-light, 5%) lighten($background2-light, 5%);
+
+    &:hover {
+      background-color: darken($background2-light, 5%);
+
+      border-color: lighten($background2-light, 10%) darken($background2-light, 10%) darken($background2-light, 5%) lighten($background2-light, 5%);
+
+      transition: background-color 0.3s ease-in-out;
+      transition: border-color 0.3s ease-in-out;
+    }
+
+    &:active {
+      background-color: darken($background2-light, 10%);
+
+      border-color: darken($background2-light, 10%) lighten($background2-light, 10%) lighten($background2-light, 5%) darken($background2-light, 5%);
+
+      transition: background-color 0.3s ease-in-out;
+      transition: border-color 0.3s ease-in-out;
+    }
+  }
+}
+
+.cell_opened {
+  background-color: $background-dark;
+
+  border: 1px solid $background2-dark;
+
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    cursor: default;
+  }
+}
+
+.body_light {
+  & .cell_opened {
+    background-color: $background-light;
+
+    border: 1px solid $background2-light;
+  }
+}
+
+.cell_opened.cell_mine {
+  background-image: url("../../assets/proximity-mine.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.cell_opened.cell_mines-around-1 {
+  color: #20bf00;
+}
+
+.cell_opened.cell_mines-around-2 {
+  color: #003ce0;
+}
+
+.cell_opened.cell_mines-around-3 {
+  color: #ff00f2;
+}
+
+.cell_opened.cell_mines-around-4 {
+  color: #fb6900;
+}
+
+.cell-opened.cell_mines-around-5 {
+  color: #005f11f6;
+}
+
+.cell_opened.cell_mines-around-6 {
+  color: #7101da;
+}
+
+.cell_opened.cell_mines-around-7 {
+  color: #d90222;
+}
+
+.cell_opened.cell_mines-around-8 {
+  color: #820900;
+}
+
+.cell_marked {
+  background-image: url("../../assets/flag.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.cell_opened.cell_exploded {
+  background-image: url("../../assets/bang-boom.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.results-opened {
+  & .results-wrapper {
+    display: flex;
+  }
+}
+
+.results-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+
+  display: none;
+  padding-top: 5vw;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: flex-start;
+
+  background-color: $background-dark;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+}
+
+.body_light {
+  & .results-wrapper {
+    background-color: $background-light;
+  }
+}
+
+.results-table {
+  position: relative;
+  z-index: 10;
+}
+
+
+.volume-switch {
+
+  &::after {
+    content: '\1F50A';
+  }
+}
+
+.body_sound-off .volume-switch {
+
+  &::after {
+    content: '\1F508';
+  }
+}
+
+.theme-switch {
+
+  &::after {
+    content: '\263d';
+  }
+}
+
+.body_light .theme-switch {
+  &::after {
+    content: '\2600';
+  }
+}
+
+.message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background-color: #ffffff;
+  border-radius: 5px;
+  border: 1px solid #000000;
+
+  cursor: pointer;
+
+  animation: appearAnimation 1s ease-in-out;
+}
+
+.body_message .message {
+  display: flex;
+}
+
+.body_message-closing .message {
+  display: flex;
+  opacity: 0;
+  animation: dissappearAnimation 1s ease-in-out;
+}
+
+@keyframes appearAnimation {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dissappearAnimation {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0
+  }
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 50%;
+
+  width: 20px;
+  height: 20px;
+}
+
+input[type="radio"]:checked {
+  width: 20px;
+  height: 20px;
+
+  background-image: url("../../assets/proximity-mine.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+}
+
+table {
+  width: 90vw;
+  table-layout: fixed;
+  border-spacing: 3px;
+}
+
+thead {
+  background-color: #F4442E;
+  color: $background-dark;
+}
+
+td {
+  color: $text-color-dark;
+}
+
+.body_light {
+  & thead {
+    background-color: #2364AA;
+    color: #ECEFF1;
+  }
+}
+
+.body_light td {
+  color: $text-color-light;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: $background2-dark;
+}
+
+.body_light tbody tr:nth-child(odd) {
+  background-color: $background2-light;
+}
+
+tbody tr:nth-child(even) {
+  background-color: $background-dark;
+}
+
+.body_light tbody tr:nth-child(even) {
+  background-color: $background-light;
+}
+
+.message {
+  background-color: $background2-dark;
+  color: $text-color2-dark;
+
+  & .message-text {
+    font-size: 2.5vw;
+  }
+}
+
+.body_light .message {
+  background-color: $background2-light;
+  color: $text-color2-light;
+}
