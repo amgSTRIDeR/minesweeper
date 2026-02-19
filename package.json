@@ -2,7 +2,7 @@
   "scripts": {
     "build": "webpack --mode production",
     "start": "webpack serve --open --mode development",
-    "deploy": "gh-pages -d dist -e minesweeper",
+    "deploy": "gh-pages -d dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
